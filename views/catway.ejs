@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <!-- Encodage UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- Titre de la page -->
+    <title>Détail du catway</title>
+
+</head>
+<body>
+
+    <!-- Titre principal -->
+    <h1>Détail du catway</h1>
+
+    <!-- Vérification de l'existence du catway -->
+    <% if (catway) { %>
+
+        <!-- Informations du catway -->
+        <p>
+            <strong>ID :</strong>
+            <%= catway._id %>
+        </p>
+
+        <p>
+            <strong>Numéro :</strong>
+            <%= catway.catwayNumber %>
+        </p>
+
+        <p>
+            <strong>Type :</strong>
+            <%= catway.type %>
+        </p>
+
+        <p>
+            <strong>État :</strong>
+            <%= catway.catwayState %>
+        </p>
+
+    <% } else { %>
+
+        <!-- Message si le catway n'existe pas -->
+        <p>Catway introuvable.</p>
+
+    <% } %>
+
+    <!-- Retour vers la liste des catways -->
+    <p>
+        <a href="/catways-page">Retour à la liste des catways</a>
+    </p>
+
+    <!-- Retour vers le tableau de bord -->
+    <p>
+        <a href="/dashboard">Retour au tableau de bord</a>
+    </p>
+
+</body>
+</html>

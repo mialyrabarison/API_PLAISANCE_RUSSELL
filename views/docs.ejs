@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <!-- Encodage UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- Titre de la page -->
+    <title>Documentation API</title>
+
+</head>
+<body>
+
+    <!-- Titre principal -->
+    <h1>Documentation de l'API Port de Plaisance Russell</h1>
+
+    <!-- Vue d'ensemble -->
+    <h2>Vue d'ensemble</h2>
+    <p>
+        Cette API permet à la capitainerie du port de plaisance Russell
+        de gérer les catways, les réservations et les utilisateurs.
+    </p>
+
+    <!-- Tutoriel -->
+    <h2>Tutoriel</h2>
+    <p>
+        Pour utiliser l'API, l'utilisateur doit d'abord se connecter.
+        Une fois connecté, il peut accéder aux routes protégées grâce à un token JWT.
+    </p>
+
+    <!-- Exemples -->
+    <h2>Exemples de routes</h2>
+    <ul>
+        <li>GET /catways : afficher tous les catways</li>
+        <li>GET /catways/:id : afficher un catway</li>
+        <li>POST /catways : créer un catway</li>
+        <li>PATCH /catways/:id : modifier l'état d'un catway</li>
+        <li>DELETE /catways/:id : supprimer un catway</li>
+        <li>GET /catways/:id/reservations : afficher les réservations</li>
+        <li>POST /catways/:id/reservations : créer une réservation</li>
+        <li>DELETE /catways/:id/reservations/:idReservation : supprimer une réservation</li>
+    </ul>
+
+    <!-- Glossaire -->
+    <h2>Glossaire</h2>
+    <ul>
+        <li><strong>API :</strong> interface permettant à des applications de communiquer.</li>
+        <li><strong>Catway :</strong> petit appontement permettant d'amarrer un bateau.</li>
+        <li><strong>Réservation :</strong> période pendant laquelle un catway est réservé.</li>
+        <li><strong>JWT :</strong> token utilisé pour sécuriser les routes privées.</li>
+        <li><strong>MongoDB :</strong> base de données utilisée par l'application.</li>
+    </ul>
+
+    <!-- Retour vers l'accueil -->
+    <p>
+        <a href="/">Retour à l'accueil</a>
+    </p>
+
+</body>
+</html>

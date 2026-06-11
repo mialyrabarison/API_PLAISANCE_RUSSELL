@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord - Port de Plaisance Russell</title>
+</head>
+<body>
+
+    <h1>Tableau de bord utilisateur</h1>
+
+    <p>
+        Bienvenue sur le tableau de bord de l'application Port de Plaisance Russell.
+        Cette page permet de gérer les utilisateurs, les catways et les réservations.
+    </p>
+
+    <h2>Gestion des utilisateurs</h2>
+
+    <h3>Créer un utilisateur</h3>
+    <form action="/users" method="POST">
+        <label>Nom :</label>
+        <input type="text" name="name" required>
+
+        <label>Email :</label>
+        <input type="email" name="email" required>
+
+        <label>Mot de passe :</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Créer utilisateur</button>
+    </form>
+
+    <h3>Modifier un utilisateur</h3>
+    <form action="/users/update" method="POST">
+        <label>ID utilisateur :</label>
+        <input type="text" name="id" required>
+
+        <label>Nouveau nom :</label>
+        <input type="text" name="name">
+
+        <label>Nouvel email :</label>
+        <input type="email" name="email">
+
+        <button type="submit">Modifier utilisateur</button>
+    </form>
+
+    <h3>Supprimer un utilisateur</h3>
+    <form action="/users/delete" method="POST">
+        <label>ID utilisateur :</label>
+        <input type="text" name="id" required>
+
+        <button type="submit">Supprimer utilisateur</button>
+    </form>
+
+    <h2>Gestion des catways</h2>
+
+    <h3>Créer un catway</h3>
+    <form action="/catways" method="POST">
+        <label>Numéro du catway :</label>
+        <input type="number" name="catwayNumber" required>
+
+        <label>Type :</label>
+        <select name="type" required>
+            <option value="long">Long</option>
+            <option value="short">Short</option>
+        </select>
+
+        <label>État du catway :</label>
+        <input type="text" name="catwayState" required>
+
+        <button type="submit">Créer catway</button>
+    </form>
+
+    <h3>Modifier l'état d'un catway</h3>
+    <form action="/catways/update-state" method="POST">
+        <label>ID catway :</label>
+        <input type="text" name="id" required>
+
+        <label>Nouvel état :</label>
+        <input type="text" name="catwayState" required>
+
+        <button type="submit">Modifier état catway</button>
+    </form>
+
+    <h3>Supprimer un catway</h3>
+    <form action="/catways/delete" method="POST">
+        <label>ID catway :</label>
+        <input type="text" name="id" required>
+
+        <button type="submit">Supprimer catway</button>
+    </form>
+
+    <h3>Afficher le détail d'un catway</h3>
+    <form action="/catway" method="GET">
+        <label>ID catway :</label>
+        <input type="text" name="id" required>
+
+        <button type="submit">Voir détail catway</button>
+    </form>
+
+    <p>
+        <a href="/catways-page">Voir la liste des catways</a>
+    </p>
+
+    <h2>Gestion des réservations</h2>
+
+    <h3>Créer une réservation</h3>
+    <form action="/reservations" method="POST">
+        <label>Numéro du catway :</label>
+        <input type="number" name="catwayNumber" required>
+
+        <label>Nom du client :</label>
+        <input type="text" name="clientName" required>
+
+        <label>Nom du bateau :</label>
+        <input type="text" name="boatName" required>
+
+        <label>Date d'arrivée :</label>
+        <input type="date" name="checkIn" required>
+
+        <label>Date de départ :</label>
+        <input type="date" name="checkOut" required>
+
+        <button type="submit">Créer réservation</button>
+    </form>
+
+    <h3>Supprimer une réservation</h3>
+    <form action="/reservations/delete" method="POST">
+        <label>ID réservation :</label>
+        <input type="text" name="id" required>
+
+        <button type="submit">Supprimer réservation</button>
+    </form>
+
+    <h3>Afficher le détail d'une réservation</h3>
+    <form action="/reservation" method="GET">
+        <label>ID réservation :</label>
+        <input type="text" name="id" required>
+
+        <button type="submit">Voir détail réservation</button>
+    </form>
+
+    <p>
+        <a href="/reservations-page">Voir la liste des réservations</a>
+    </p>
+
+    <p>
+        <a href="/">Retour à l'accueil</a>
+    </p>
+
+</body>
+</html>

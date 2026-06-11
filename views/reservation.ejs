@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <!-- Encodage UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- Titre de la page -->
+    <title>Détail de la réservation</title>
+
+</head>
+<body>
+
+    <!-- Titre principal -->
+    <h1>Détail de la réservation</h1>
+
+    <!-- Vérification de l'existence de la réservation -->
+    <% if (reservation) { %>
+
+        <!-- Informations de la réservation -->
+        <p>
+            <strong>ID :</strong>
+            <%= reservation._id %>
+        </p>
+
+        <p>
+            <strong>Numéro de catway :</strong>
+            <%= reservation.catwayNumber %>
+        </p>
+
+        <p>
+            <strong>Nom du client :</strong>
+            <%= reservation.clientName %>
+        </p>
+
+        <p>
+            <strong>Nom du bateau :</strong>
+            <%= reservation.boatName %>
+        </p>
+
+        <p>
+            <strong>Date d'arrivée :</strong>
+            <%= reservation.checkIn %>
+        </p>
+
+        <p>
+            <strong>Date de départ :</strong>
+            <%= reservation.checkOut %>
+        </p>
+
+    <% } else { %>
+
+        <!-- Message si la réservation n'existe pas -->
+        <p>Réservation introuvable.</p>
+
+    <% } %>
+
+    <!-- Retour vers la liste des réservations -->
+    <p>
+        <a href="/reservations-page">Retour à la liste des réservations</a>
+    </p>
+
+    <!-- Retour vers le tableau de bord -->
+    <p>
+        <a href="/dashboard">Retour au tableau de bord</a>
+    </p>
+
+</body>
+</html>

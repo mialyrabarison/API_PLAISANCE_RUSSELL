@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <!-- Encodage UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- Titre de la page -->
+    <title>Liste des réservations</title>
+
+</head>
+<body>
+
+    <!-- Titre principal -->
+    <h1>Liste des réservations</h1>
+
+    <!-- Description de la page -->
+    <p>
+        Cette page affiche l'ensemble des réservations enregistrées dans la base de données.
+    </p>
+
+    <!-- Vérification de l'existence des réservations -->
+    <% if (reservations && reservations.length > 0) { %>
+
+        <!-- Tableau des réservations -->
+        <table border="1">
+
+            <!-- En-tête du tableau -->
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Catway</th>
+                    <th>Client</th>
+                    <th>Bateau</th>
+                    <th>Date arrivée</th>
+                    <th>Date départ</th>
+                </tr>
+            </thead>
+
+            <!-- Corps du tableau -->
+            <tbody>
+
+                <!-- Parcours de la liste des réservations -->
+                <% reservations.forEach((reservation) => { %>
+
+                    <tr>
+                        <td><%= reservation._id %></td>
+                        <td><%= reservation.catwayNumber %></td>
+                        <td><%= reservation.clientName %></td>
+                        <td><%= reservation.boatName %></td>
+                        <td><%= reservation.checkIn %></td>
+                        <td><%= reservation.checkOut %></td>
+                    </tr>
+
+                <% }) %>
+
+            </tbody>
+
+        </table>
+
+    <% } else { %>
+
+        <!-- Message si aucune réservation n'est trouvée -->
+        <p>Aucune réservation trouvée.</p>
+
+    <% } %>
+
+    <!-- Lien de retour vers le tableau de bord -->
+    <p>
+        <a href="/dashboard">Retour au tableau de bord</a>
+    </p>
+
+</body>
+</html>

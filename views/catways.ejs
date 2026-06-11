@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <!-- Encodage UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- Titre de la page -->
+    <title>Liste des catways</title>
+
+</head>
+<body>
+
+    <!-- Titre principal -->
+    <h1>Liste des catways</h1>
+
+    <!-- Description de la page -->
+    <p>
+        Cette page affiche l'ensemble des catways enregistrés dans la base de données.
+    </p>
+
+    <!-- Vérification de l'existence de catways -->
+    <% if (catways && catways.length > 0) { %>
+
+        <!-- Tableau des catways -->
+        <table border="1">
+
+            <!-- En-tête du tableau -->
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Numéro</th>
+                    <th>Type</th>
+                    <th>État</th>
+                </tr>
+            </thead>
+
+            <!-- Corps du tableau -->
+            <tbody>
+
+                <!-- Parcours de la liste des catways -->
+                <% catways.forEach((catway) => { %>
+
+                    <tr>
+                        <td><%= catway._id %></td>
+                        <td><%= catway.catwayNumber %></td>
+                        <td><%= catway.type %></td>
+                        <td><%= catway.catwayState %></td>
+                    </tr>
+
+                <% }) %>
+
+            </tbody>
+
+        </table>
+
+    <% } else { %>
+
+        <!-- Message si aucun catway n'est trouvé -->
+        <p>Aucun catway trouvé.</p>
+
+    <% } %>
+
+    <!-- Lien de retour vers le tableau de bord -->
+    <p>
+        <a href="/dashboard">Retour au tableau de bord</a>
+    </p>
+
+</body>
+</html>
