@@ -16,7 +16,10 @@
     <h2>Gestion des utilisateurs</h2>
 
     <h3>Créer un utilisateur</h3>
-    <form action="/users" method="POST">
+
+    <!-- Création d'un utilisateur depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /users-form -->
+    <form action="/users-form" method="POST">
         <label>Nom :</label>
         <input type="text" name="name" required>
 
@@ -30,6 +33,9 @@
     </form>
 
     <h3>Modifier un utilisateur</h3>
+
+    <!-- Modification d'un utilisateur depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /users/update -->
     <form action="/users/update" method="POST">
         <label>ID utilisateur :</label>
         <input type="text" name="id" required>
@@ -44,6 +50,9 @@
     </form>
 
     <h3>Supprimer un utilisateur</h3>
+
+    <!-- Suppression d'un utilisateur depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /users/delete -->
     <form action="/users/delete" method="POST">
         <label>ID utilisateur :</label>
         <input type="text" name="id" required>
@@ -54,6 +63,9 @@
     <h2>Gestion des catways</h2>
 
     <h3>Créer un catway</h3>
+
+    <!-- Création d'un catway depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /catways -->
     <form action="/catways" method="POST">
         <label>Numéro du catway :</label>
         <input type="number" name="catwayNumber" required>
@@ -71,6 +83,9 @@
     </form>
 
     <h3>Modifier l'état d'un catway</h3>
+
+    <!-- Modification de l'état d'un catway depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /catways/update-state -->
     <form action="/catways/update-state" method="POST">
         <label>ID catway :</label>
         <input type="text" name="id" required>
@@ -82,6 +97,9 @@
     </form>
 
     <h3>Supprimer un catway</h3>
+
+    <!-- Suppression d'un catway depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /catways/delete -->
     <form action="/catways/delete" method="POST">
         <label>ID catway :</label>
         <input type="text" name="id" required>
@@ -90,6 +108,8 @@
     </form>
 
     <h3>Afficher le détail d'un catway</h3>
+
+    <!-- Affichage du détail d'un catway depuis le tableau de bord -->
     <form action="/catway" method="GET">
         <label>ID catway :</label>
         <input type="text" name="id" required>
@@ -104,6 +124,9 @@
     <h2>Gestion des réservations</h2>
 
     <h3>Créer une réservation</h3>
+
+    <!-- Création d'une réservation depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /reservations -->
     <form action="/reservations" method="POST">
         <label>Numéro du catway :</label>
         <input type="number" name="catwayNumber" required>
@@ -124,6 +147,9 @@
     </form>
 
     <h3>Supprimer une réservation</h3>
+
+    <!-- Suppression d'une réservation depuis le tableau de bord -->
+    <!-- Route formulaire HTML : POST /reservations/delete -->
     <form action="/reservations/delete" method="POST">
         <label>ID réservation :</label>
         <input type="text" name="id" required>
@@ -132,6 +158,8 @@
     </form>
 
     <h3>Afficher le détail d'une réservation</h3>
+
+    <!-- Affichage du détail d'une réservation depuis le tableau de bord -->
     <form action="/reservation" method="GET">
         <label>ID réservation :</label>
         <input type="text" name="id" required>

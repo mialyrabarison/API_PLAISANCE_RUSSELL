@@ -41,6 +41,22 @@ const getUserByEmail = async (email) => {
     return await User.findOne({ email });
 };
 
+
+/**
+ * Modifie un utilisateur.
+ * @param {String} id Identifiant MongoDB.
+ * @param {Object} userData Données à modifier.
+ * @returns {Promise<Object>} Utilisateur modifié.
+ */
+const updateUser = async (id, userData) => {
+    return await User.findByIdAndUpdate(id, userData, {
+        new: true,
+        runValidators: true
+    });
+};
+
+
+
 /**
  * Supprime un utilisateur.
  * @param {String} id Identifiant MongoDB.
@@ -50,11 +66,12 @@ const deleteUser = async (id) => {
     return await User.findByIdAndDelete(id);
 };
 
-// Exportation des fonctions du service
+// Exportation des fonctions du service modifé
 module.exports = {
     createUser,
     getAllUsers,
     getUserById,
     getUserByEmail,
+    updateUser,
     deleteUser
 };
